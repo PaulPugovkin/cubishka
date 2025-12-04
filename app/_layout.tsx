@@ -1,24 +1,29 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { createStackNavigator } from '@react-navigation/stack';
+import React from 'react';
+import AddTransactionScreen from './screens/AddTransactionScreen';
+import HomeScreen from './screens/HomeScreen';
+import StatsScreen from './screens/StatsScreen';
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+const Stack = createStackNavigator();
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
-
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
+export default function App() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+      <Stack.Navigator>
+        <Stack.Screen 
+          name="Home" 
+          component={HomeScreen} 
+          options={{ title: 'Мои финансы' }}
+        />
+        <Stack.Screen 
+          name="AddTransaction" 
+          component={AddTransactionScreen}
+          options={{ title: 'Добавить операцию' }}
+        />
+        <Stack.Screen 
+          name="Stats" 
+          component={StatsScreen}
+          options={{ title: 'Статистика' }}
+        />
+      </Stack.Navigator>
   );
 }
